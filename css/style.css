@@ -56,7 +56,7 @@
   --shadow-glow: 0 0 24px rgba(199, 16, 18, 0.18);
 
   /* Geometry */
-  --nav-height: 80px;
+  --nav-height: 88px;
   --container-max: 1280px;
 
   /* Emil Kowalski Motion Tokens */
@@ -266,6 +266,7 @@ p {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   width: 100%;
 }
 
@@ -273,11 +274,12 @@ p {
 .nav-logo {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
   min-height: 48px;
 }
 
 .nav-logo img {
-  height: 52px;
+  height: 72px;
   width: auto;
   object-fit: contain;
 }
@@ -295,6 +297,7 @@ p {
   font-weight: 600;
   color: var(--color-text-main);
   padding: 8px 4px;
+  white-space: nowrap;
   position: relative;
   transition: color 0.18s var(--ease-out);
 }
@@ -1815,7 +1818,7 @@ p {
 }
 
 .footer-logo img {
-  height: 48px;
+  height: 64px;
   width: auto;
   object-fit: contain;
 }
@@ -2044,7 +2047,25 @@ p {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
+@media (max-width: 1180px) {
+  .nav-links {
+    gap: 18px;
+  }
+  .nav-link {
+    font-size: 0.88rem;
+  }
+}
+
 @media (max-width: 1024px) {
+  .nav-links, .nav-phone {
+    display: none;
+  }
+  .mobile-toggle {
+    display: flex;
+  }
+  .site-header .nav-logo img {
+    height: 60px;
+  }
   .hero-grid {
     grid-template-columns: 1fr;
     text-align: center;
@@ -2072,16 +2093,16 @@ p {
 @media (max-width: 768px) {
   /* 1. Header & Executive Nav CTA Standards */
   .site-header {
-    height: 68px;
+    height: 74px;
   }
   .site-header .nav-wrap {
     padding-left: clamp(12px, 3vw, 20px);
     padding-right: clamp(12px, 3vw, 20px);
   }
   .site-header .nav-logo img {
-    height: 40px;
+    height: 52px;
     width: auto;
-    max-width: 165px;
+    max-width: 185px;
     object-fit: contain;
   }
   .site-header .nav-actions {
@@ -2269,11 +2290,11 @@ p {
 
 @media (max-width: 380px) {
   .site-header {
-    height: 64px;
+    height: 68px;
   }
   .site-header .nav-logo img {
-    max-width: 140px;
-    height: 34px;
+    max-width: 132px;
+    height: 38px;
   }
   .site-header .nav-actions .btn {
     font-size: 0.72rem;
